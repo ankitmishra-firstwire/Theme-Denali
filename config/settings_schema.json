@@ -24,7 +24,7 @@
             "label": "Amaris"
           }
         ],
-        "default": "amaris",
+        "default": "default",
         "info": "Switches between your primary theme look and the Amaris style."
       }
     ]
