@@ -16,8 +16,8 @@
     "max_page_width": "1440px",
     "animations_reveal_on_scroll": true,
     "button_text_case": "uppercase",
-    "button_radius": 2,
-    "secondary_button_radius": 24,
+    "button_radius": 6,
+    "secondary_button_radius": 6,
     "secondary_button_border_width": 3,
     "sections": {
       "cart-drawer": {
