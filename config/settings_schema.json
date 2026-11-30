@@ -26,6 +26,18 @@
         ],
         "default": "default",
         "info": "Switches between your primary theme look and the Amaris style."
+      },
+      {
+        "type": "font_picker",
+        "id": "amaris_heading_font",
+        "label": "Amaris headings font",
+        "default": "playfair_display_n6"
+      },
+      {
+        "type": "font_picker",
+        "id": "amaris_body_font",
+        "label": "Amaris body font",
+        "default": "lora_n4"
       }
     ]
   },
