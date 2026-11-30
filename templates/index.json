@@ -701,6 +701,9 @@
         "card_byUFzE",
         "card_mBWKyt"
       ],
+      "custom_css": [
+        "@media(width<600px){div{display: none; }}"
+      ],
       "name": "Scroll morph hero",
       "settings": {
         "intro_heading": "New Way to Dress",
