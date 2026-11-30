@@ -1,4 +1,4 @@
-{%- doc -%}
+{% comment %} {%- doc -%}
   Renders a product card used by collection grids, search results,
   recommendations and the featured collection section.
 
@@ -96,4 +96,379 @@
       {%- endfor -%}
     {%- endif -%}
   </div>
+</div> {% endcomment %}
+
+
+
+
+{%- doc -%}
+  Renders a product card used by collection grids, search results,
+  recommendations and the featured collection section.
+  Styled to match the "Featured collection (advanced)" card.
+
+  @param {product} product - The product to render
+  @param {string} [sizes] - The sizes attribute for the card image
+  @param {string} [heading_tag] - Heading element for the title (defaults to h3)
+  @param {boolean} [priority] - Load the image eagerly (above-the-fold cards)
+  @param {string} [quick_add] - 'below' (default), 'overlay' or 'none'
+  @param {boolean} [show_rating] - Show reviews.rating metafield stars (default false)
+  @param {number} [low_stock_threshold] - Show "Only N left" at or below this stock (0 = off)
+  @param {string} [label_add_to_cart] - Add to cart label
+  @param {string} [label_choose_options] - Choose options label
+  @param {string} [label_from] - "From" price prefix
+  @param {string} [label_low_stock] - Low stock text, [count] is replaced
+{%- enddoc -%}
+{%- liquid
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign title_tag = heading_tag | default: 'h3'
+  assign quick_add_mode = quick_add | default: 'below'
+  assign txt_add = label_add_to_cart | default: 'Add to cart'
+  assign txt_choose = label_choose_options | default: 'Choose options'
+  assign txt_from = label_from | default: 'From'
+  assign txt_low = label_low_stock | default: 'Only [count] left'
+
+  assign v = product.selected_or_first_available_variant
+  assign primary_image = product.featured_media.preview_image
+  assign secondary_image = blank
+  if settings.card_show_secondary_image and product.media.size > 1
+    assign secondary_image = product.media[1].preview_image
+  endif
+
+  assign media_ratio = '4 / 5'
+  case settings.card_image_ratio
+    when 'square'
+      assign media_ratio = '1 / 1'
+    when 'landscape'
+      assign media_ratio = '4 / 3'
+    when 'adapt'
+      if primary_image
+        assign media_ratio = primary_image.aspect_ratio
+      endif
+  endcase
+
+  assign hide_compare = false
+  unless settings.price_show_compare_at
+    assign hide_compare = true
+  endunless
+  assign hide_unit_price = false
+  unless settings.price_show_unit_price_on_cards
+    assign hide_unit_price = true
+  endunless
+
+  assign on_sale = false
+  if v.compare_at_price > v.price
+    assign on_sale = true
+  endif
+
+  assign badge_right = false
+  if settings.badge_position == 'top_right'
+    assign badge_right = true
+  endif
+
+  assign card_style = settings.card_style | default: 'standard'
+  assign has_rating = false
+  if show_rating and product.metafields.reviews.rating.value != blank
+    assign has_rating = true
+  endif
+-%}
+
+{%- capture action_html -%}
+  {%- if product.has_only_default_variant -%}
+    {%- form 'product', product, class: 'pcx__form', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="pcx__btn"{% unless v.available %} disabled{% endunless %}>
+        {%- if v.available -%}
+          {{ txt_add | escape }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+        <span class="visually-hidden">: {{ product.title | escape }}</span>
+      </button>
+    {%- endform -%}
+  {%- elsif product.available -%}
+    <a class="pcx__btn" href="{{ product.url }}">
+      {{- txt_choose | escape -}}
+      <span class="visually-hidden">: {{ product.title | escape }}</span>
+    </a>
+  {%- else -%}
+    <button type="button" class="pcx__btn" disabled>
+      {{- 'products.product.sold_out' | t -}}
+      <span class="visually-hidden">: {{ product.title | escape }}</span>
+    </button>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="pcx pcx--{{ card_style }}{% if settings.card_text_alignment == 'center' %} pcx--center{% endif %}"
+  style="--pcx-ratio: {{ media_ratio }};"
+>
+  <div class="pcx__media">
+    {%- if primary_image -%}
+      {% render 'image',
+        image: primary_image,
+        image_class: 'pcx__img pcx__img--primary',
+        sizes: image_sizes,
+        widths: '240, 360, 540, 720, 900',
+        width: 900,
+        priority: priority
+      %}
+      {%- if secondary_image != blank -%}
+        {% render 'image',
+          image: secondary_image,
+          image_class: 'pcx__img pcx__img--secondary',
+          sizes: image_sizes,
+          widths: '240, 360, 540, 720, 900',
+          width: 900,
+          alt: ''
+        %}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'pcx__img pcx__placeholder' }}
+    {%- endif -%}
+
+    {%- if settings.card_show_badges -%}
+      {%- if product.available == false or on_sale -%}
+        <div class="pcx__badges{% if badge_right %} pcx__badges--right{% endif %}">
+          {%- if product.available == false -%}
+            <span class="pcx__badge pcx__badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+          {%- elsif on_sale -%}
+            {%- assign pct = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
+            <span class="pcx__badge pcx__badge--sale">-{{ pct }}%</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if quick_add_mode == 'overlay' -%}
+      <div class="pcx__overlay">
+        {{ action_html }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="pcx__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <p class="pcx__vendor">
+        <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>{{ product.vendor | escape }}
+      </p>
+    {%- endif -%}
+
+    <{{ title_tag }} class="pcx__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </{{ title_tag }}>
+
+    {%- if has_rating -%}
+      {%- liquid
+        assign rating = product.metafields.reviews.rating.value
+        assign rating_pct = rating.rating | times: 100.0 | divided_by: rating.scale_max
+        assign rating_count = product.metafields.reviews.rating_count.value
+      -%}
+      <div class="pcx__rating">
+        <span
+          class="pcx__stars"
+          style="--pcx-rating: {{ rating_pct }}%;"
+          role="img"
+          aria-label="{{ rating.rating | round: 1 }} / {{ rating.scale_max }}"
+        ></span>
+        {%- if rating_count != blank -%}
+          <span class="pcx__rating-count">({{ rating_count }})</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pcx__price{% if on_sale and product.price_varies == false %} pcx__price--sale{% endif %}">
+      {%- if product.price_varies -%}
+        <span class="pcx__price-from">{{ txt_from | escape }}</span>
+        <span class="pcx__price-current">{{ product.price_min | money }}</span>
+      {%- else -%}
+        <span class="pcx__price-current">{{ v.price | money }}</span>
+        {%- if on_sale and hide_compare == false -%}
+          <s class="pcx__price-compare">{{ v.compare_at_price | money }}</s>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if hide_unit_price == false and v.unit_price_measurement -%}
+        <small class="pcx__price-unit">
+          {{- v.unit_price | money }}/
+          {%- if v.unit_price_measurement.reference_value != 1 -%}
+            {{- v.unit_price_measurement.reference_value -}}
+          {%- endif -%}
+          {{- v.unit_price_measurement.reference_unit -}}
+        </small>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.card_show_swatches -%}
+      {%- for option in product.options_with_values -%}
+        {%- if option.values.first.swatch != blank -%}
+          {%- assign hidden_count = option.values.size | minus: settings.swatch_card_limit -%}
+          <div class="pcx__swatches">
+            <span class="visually-hidden">{{ option.name | escape }}:</span>
+            {%- for value in option.values limit: settings.swatch_card_limit -%}
+              {%- if value.swatch.image -%}
+                <span class="pcx__swatch" style="--swatch: url({{ value.swatch.image | image_url: width: 48 }});" title="{{ value | escape }}"></span>
+              {%- else -%}
+                <span class="pcx__swatch" style="--swatch: {{ value.swatch.color | default: '#ccc' }};" title="{{ value | escape }}"></span>
+              {%- endif -%}
+              <span class="visually-hidden">{{ value | escape }}{% unless forloop.last %},{% endunless %}</span>
+            {%- endfor -%}
+            {%- if hidden_count > 0 -%}
+              <span class="pcx__swatch-more">{{ 'products.product.more_swatches' | t: count: hidden_count }}</span>
+            {%- endif -%}
+          </div>
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if low_stock_threshold > 0 and v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= low_stock_threshold -%}
+      <p class="pcx__stock">{{ txt_low | replace: '[count]', v.inventory_quantity | escape }}</p>
+    {%- endif -%}
+
+    {%- if quick_add_mode == 'below' -%}
+      <div class="pcx__cta">{{ action_html }}</div>
+    {%- endif -%}
+  </div>
 </div>
+
+{% stylesheet %}
+  .pcx {
+    --pcx-fg: rgb(var(--color-foreground, 18, 18, 18));
+    --pcx-bg: rgb(var(--color-background, 255, 255, 255));
+    --pcx-muted: color-mix(in srgb, var(--pcx-fg) 66%, transparent);
+    --pcx-line: color-mix(in srgb, var(--pcx-fg) 14%, transparent);
+    --pcx-tint: color-mix(in srgb, var(--pcx-fg) 4%, transparent);
+    --pcx-media-bg: linear-gradient(var(--pcx-tint), var(--pcx-tint)), var(--pcx-bg);
+    --pcx-sale-bg: #c8102e;
+    --pcx-sale-text: #ffffff;
+    --pcx-star: #e8a317;
+    --pcx-radius: 8px;
+    --pcx-btn-radius: 6px;
+    --pcx-btn-bg: var(--pcx-fg);
+    --pcx-btn-text: var(--pcx-bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--pcx-fg);
+    border-radius: var(--pcx-radius);
+    text-align: left;
+  }
+  .pcx--center { text-align: center; }
+  .pcx--bordered { border: 1px solid var(--pcx-line); overflow: hidden; }
+  .pcx--elevated {
+    overflow: hidden;
+    background: var(--pcx-bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 30px -12px rgba(0, 0, 0, 0.18);
+  }
+  .pcx--bordered .pcx__info, .pcx--elevated .pcx__info { padding: 0 14px 14px; }
+
+  /* Media */
+  .pcx__media {
+    position: relative;
+    aspect-ratio: var(--pcx-ratio);
+    overflow: hidden;
+    border-radius: var(--pcx-radius);
+    background: var(--pcx-media-bg);
+  }
+  .pcx--bordered .pcx__media, .pcx--elevated .pcx__media { border-radius: 0; }
+  .pcx__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+  .pcx__img--secondary { opacity: 0; background: var(--pcx-media-bg); }
+  .pcx__placeholder { fill: var(--pcx-muted); background: var(--pcx-tint); }
+  @media (hover: hover) {
+    .pcx:hover .pcx__img--secondary { opacity: 1; }
+  }
+
+  /* Badges */
+  .pcx__badges {
+    position: absolute; top: 10px; left: 10px; z-index: 2; pointer-events: none;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  }
+  .pcx__badges--right { left: auto; right: 10px; align-items: flex-end; }
+  .pcx__badge {
+    font-size: 0.72em; font-weight: 600; line-height: 1; padding: 6px 9px; border-radius: 999px;
+    background: var(--pcx-bg); color: var(--pcx-fg); box-shadow: 0 0 0 1px var(--pcx-line);
+  }
+  .pcx__badge--sale { background: var(--pcx-sale-bg); color: var(--pcx-sale-text); box-shadow: none; }
+  .pcx__badge--soldout { background: var(--pcx-fg); color: var(--pcx-bg); box-shadow: none; }
+
+  /* Hover overlay button */
+  .pcx__overlay {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  @media (hover: hover) {
+    .pcx__overlay { opacity: 0; transform: translateY(6px); }
+    .pcx:hover .pcx__overlay, .pcx:focus-within .pcx__overlay { opacity: 1; transform: none; }
+  }
+
+  /* Info */
+  .pcx__info { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; flex: 1; }
+  .pcx--center .pcx__info { align-items: center; }
+  .pcx__vendor { margin: 0; font-size: 0.8em; color: var(--pcx-muted); }
+  .pcx__title { margin: 0; font-size: 1em; line-height: 1.35; font-weight: 500; }
+  .pcx__title a { color: inherit; text-decoration: none; }
+  .pcx__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--pcx-radius); }
+  .pcx:hover .pcx__title a { text-decoration: underline; text-underline-offset: 3px; }
+  .pcx__title a:focus-visible { outline: none; }
+  .pcx__title a:focus-visible::after { outline: 2px solid var(--pcx-fg); outline-offset: 3px; }
+
+  /* Rating */
+  .pcx__rating { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8em; color: var(--pcx-muted); }
+  .pcx__stars {
+    font-size: 1.1em; letter-spacing: 2px; line-height: 1; color: transparent;
+    background: linear-gradient(90deg, var(--pcx-star) var(--pcx-rating), var(--pcx-line) var(--pcx-rating));
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .pcx__stars::before { content: "★★★★★"; }
+
+  /* Price */
+  .pcx__price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 2px 8px; }
+  .pcx--center .pcx__price { justify-content: center; }
+  .pcx__price-current { font-weight: 600; }
+  .pcx__price--sale .pcx__price-current { color: var(--pcx-sale-bg); }
+  .pcx__price-compare, .pcx__price-from { color: var(--pcx-muted); font-size: 0.9em; }
+  .pcx__price-unit { width: 100%; font-size: 0.78em; color: var(--pcx-muted); }
+
+  /* Swatches */
+  .pcx__swatches {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 2px;
+  }
+  .pcx--center .pcx__swatches { justify-content: center; }
+  .pcx__swatch {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid var(--pcx-line);
+    background: var(--swatch, var(--pcx-tint)) center / cover no-repeat;
+    box-shadow: 0 0 0 2px var(--pcx-bg);
+  }
+  .pcx__swatch-more { font-size: 0.78em; color: var(--pcx-muted); }
+
+  /* Low stock */
+  .pcx__stock { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8em; color: var(--pcx-sale-bg); }
+  .pcx__stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Button */
+  .pcx__cta { margin-top: auto; padding-top: 8px; width: 100%; }
+  .pcx__form { margin: 0; width: 100%; }
+  .pcx__btn {
+    position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 44px; padding: 0 18px; border-radius: var(--pcx-btn-radius);
+    border: 1px solid var(--pcx-btn-bg); background: var(--pcx-btn-bg); color: var(--pcx-btn-text);
+    font: inherit; font-size: 0.9em; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .pcx__btn:hover { opacity: 0.88; }
+  .pcx__btn:focus-visible { outline: 2px solid var(--pcx-fg); outline-offset: 2px; }
+  .pcx__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pcx *, .pcx *::before, .pcx *::after { transition: none !important; }
+  }
+{% endstylesheet %}
