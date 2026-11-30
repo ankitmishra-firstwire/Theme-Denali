@@ -702,7 +702,7 @@
         "card_mBWKyt"
       ],
       "custom_css": [
-        "@media(width<600px){div{display: none; }}"
+        "@media (width<600px) {div {display: none; }}"
       ],
       "name": "Scroll morph hero",
       "settings": {
@@ -1148,7 +1148,7 @@
         "description": "<p>Discover the products featured in this image.</p>",
         "image": "shopify://shop_images/Premium_Olive_Bomber_and_Cream_Tee_Display.webp",
         "link_label": "View product",
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-2"
       }
     },
     "collection_product_scroll_iXcUpD": {
