@@ -8,6 +8,28 @@
     "theme_support_url": "https://example.com/denali/support"
   },
   {
+    "name": "Theme style",
+    "settings": [
+      {
+        "type": "select",
+        "id": "theme_style",
+        "label": "Active style",
+        "options": [
+          {
+            "value": "default",
+            "label": "Default (Denali)"
+          },
+          {
+            "value": "amaris",
+            "label": "Amaris"
+          }
+        ],
+        "default": "default",
+        "info": "Switches between your primary theme look and the Amaris style."
+      }
+    ]
+  },
+  {
     "name": "Logo and favicon",
     "settings": [
       {
@@ -634,12 +656,18 @@
         "id": "my_cart_type",
         "label": "Cart type",
         "options": [
-          { "value": "drawer", "label": "Drawer" },
-          { "value": "page", "label": "Page" }
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
         ],
         "default": "drawer",
         "info": "Drawer opens a side panel when customers add a product or click the cart icon. Page takes them to the cart page."
-      },
+      }
     ]
   },
   {
