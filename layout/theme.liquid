@@ -67,8 +67,10 @@
 
     <main id="MainContent" class="content-for-layout" role="main" tabindex="-1">
       {% comment %} {{ content_for_layout }} {% endcomment %}
-       {%- if template.name == 'index' and settings.theme_style == 'amaris' -%}
+      {%- if template.name == 'index' and settings.theme_style == 'amaris' -%}
         {% sections 'home-amaris' %}
+      {%- elsif template.name == 'index' and settings.theme_style == 'denali' -%}
+        {% sections 'home-denali' %}
       {%- else -%}
         {{ content_for_layout }}
       {%- endif -%}
