@@ -9,7 +9,6 @@
  */
 {
   "current": {
-    "theme_style": "default",
     "type_heading_font": "host_grotesk_n4",
     "type_body_font": "host_grotesk_n4",
     "type_accent_font": "host_grotesk_n4",
@@ -20,6 +19,7 @@
     "button_radius": 6,
     "secondary_button_radius": 6,
     "secondary_button_border_width": 3,
+    "theme_style": "default",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
