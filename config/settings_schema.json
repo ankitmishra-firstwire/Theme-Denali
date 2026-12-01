@@ -1048,5 +1048,21 @@
         "placeholder": "https://youtube.com/shopify"
       }
     ]
+  },
+  {
+    "name": "Design",
+    "settings": [
+      {
+        "type": "select",
+        "id": "theme_style",
+        "label": "Homepage design",
+        "options": [
+          { "value": "default", "label": "Default" },
+          { "value": "amaris", "label": "Amaris" },
+          { "value": "denali", "label": "Denali Furniture" }
+        ],
+        "default": "default"
+      }
+    ]
   }
 ]
