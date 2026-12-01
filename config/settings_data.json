@@ -106,53 +106,190 @@
   },
   "presets": {
     "Default": {
+      "theme_style": "default",
+      "type_heading_font": "host_grotesk_n4",
+      "type_body_font": "host_grotesk_n4",
+      "type_accent_font": "host_grotesk_n4",
+      "h1_font_size": 52,
+      "max_page_width": "1440px",
+      "animations_reveal_on_scroll": true,
+      "button_text_case": "uppercase",
+      "button_radius": 6,
+      "secondary_button_radius": 6,
+      "secondary_button_border_width": 3,
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FFFFFF",
+            "background": "#ffffff",
             "background_gradient": "",
-            "text": "#1E2A26",
-            "accent": "#2F5D50",
-            "button": "#2F5D50",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#2F5D50",
-            "border": "#D9DED9"
+            "text": "#1e2a26",
+            "accent": "#2f5d50",
+            "button": "#1e2a26",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#2f5d50",
+            "border": "#d9ded9"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#F4F1EA",
+            "background": "#f4f1ea",
             "background_gradient": "",
-            "text": "#1E2A26",
-            "accent": "#2F5D50",
-            "button": "#1E2A26",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#1E2A26",
-            "border": "#D6D0C2"
+            "text": "#000000",
+            "accent": "#2f5d50",
+            "button": "#000000",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#000000",
+            "border": "#d6d0c2"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#1F3B35",
+            "background": "#1f3b35",
             "background_gradient": "",
-            "text": "#FFFFFF",
-            "accent": "#E7D9B8",
-            "button": "#FFFFFF",
-            "button_label": "#1F3B35",
-            "secondary_button_label": "#FFFFFF",
-            "border": "#3C5A52"
+            "text": "#ffffff",
+            "accent": "#e7d9b8",
+            "button": "#ffffff",
+            "button_label": "#1f3b35",
+            "secondary_button_label": "#ffffff",
+            "border": "#3c5a52"
           }
         },
         "scheme-4": {
           "settings": {
-            "background": "#202522",
+            "background": "#000000",
             "background_gradient": "",
-            "text": "#F2F3F1",
-            "accent": "#E7D9B8",
-            "button": "#E7D9B8",
-            "button_label": "#202522",
-            "secondary_button_label": "#F2F3F1",
-            "border": "#444A46"
+            "text": "#ffffff",
+            "accent": "#b7ff00",
+            "button": "#ffffff",
+            "button_label": "#000000",
+            "secondary_button_label": "#b7ff00",
+            "border": "#000000"
+          }
+        }
+      }
+    },
+    "Amaris": {
+      "logo": "shopify://shop_images/AMARIS_Luxury_Jewel_Logo.png",
+      "type_heading_font": "shadows_into_light_two_n4",
+      "type_body_font": "host_grotesk_n4",
+      "type_accent_font": "host_grotesk_n4",
+      "h1_font_size": 52,
+      "max_page_width": "1440px",
+      "animations_reveal_on_scroll": true,
+      "button_text_case": "uppercase",
+      "button_radius": 0,
+      "secondary_button_radius": 24,
+      "secondary_button_border_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#f3f3eb",
+            "background_gradient": "",
+            "text": "#000000",
+            "accent": "#000000",
+            "button": "#000000",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#000000",
+            "border": "#d9ded9"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#000000",
+            "accent": "#2f5d50",
+            "button": "#000000",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#000000",
+            "border": "#d6d0c2"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1f3b35",
+            "background_gradient": "",
+            "text": "#ffffff",
+            "accent": "#e7d9b8",
+            "button": "#ffffff",
+            "button_label": "#1f3b35",
+            "secondary_button_label": "#ffffff",
+            "border": "#3c5a52"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#000000",
+            "background_gradient": "",
+            "text": "#ffffff",
+            "accent": "#b7ff00",
+            "button": "#ffffff",
+            "button_label": "#000000",
+            "secondary_button_label": "#b7ff00",
+            "border": "#000000"
+          }
+        }
+      }
+    },
+    "Denali Furniture": {
+      "logo": "shopify://shop_images/Denali_Furniture_Decor_Logo.png",
+      "logo_inverse": "shopify://shop_images/Denali_Furniture_Decor_Logo.png",
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "lato_n4",
+      "type_accent_font": "montserrat_n4",
+      "max_page_width": "1440px",
+      "animations_reveal_on_scroll": true,
+      "button_text_case": "uppercase",
+      "button_radius": 2,
+      "secondary_button_radius": 24,
+      "secondary_button_border_width": 3,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#1e2a26",
+            "accent": "#2f5d50",
+            "button": "#2f5d50",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#2f5d50",
+            "border": "#d9ded9"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#f4f1ea",
+            "background_gradient": "",
+            "text": "#000000",
+            "accent": "#2f5d50",
+            "button": "#000000",
+            "button_label": "#ffffff",
+            "secondary_button_label": "#000000",
+            "border": "#d6d0c2"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#71351F",
+            "background_gradient": "",
+            "text": "#ffffff",
+            "accent": "#e7d9b8",
+            "button": "#ffffff",
+            "button_label": "#1f3b35",
+            "secondary_button_label": "#ffffff",
+            "border": "#3c5a52"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text": "#000000",
+            "accent": "#000000",
+            "button": "#000000",
+            "button_label": "#000000",
+            "secondary_button_label": "#000000",
+            "border": "#000000"
           }
         }
       }
